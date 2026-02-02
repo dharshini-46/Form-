@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:20px;
+        }
+        .box{
+            max-width:400px;
+            margin:auto;
+            background:#fff;
+            padding:15px;
+            border-radius:6px;
+        }
+        input,button{
+            width:100%;
+            padding:8px;
+            margin:6px 0;
+        }
+        button{
+            background:#007bff;
+            color:#fff;
+            border:none;
+        }
+        .error{
+            color:red;
+            font-size:14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>Registration Form</h3>
+        <form onsubmit="return validate()">
+            <input id="name" placeholder="Name">
+            <div id="nameErr" class="error"></div>
+            <input id="email" placeholder="Email">
+            <div id="emailErr" class="error"></div>
+            <input id="password" type="password" placeholder="Password">
+            <div id="passErr" class="error"></div>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+    <script>
+        function validate(){
+            let valid=true
+            nameErr.innerText=""
+            emailErr.innerText=""
+            passErr.innerText=""
+            let n=name.value
+            let e=email.value
+            let p=password.value
+            let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/
+            if(n==""){
+                nameErr.innerText="Name is required"
+                valid=false
+            }
+            if(!emailPattern.test(e)){
+                emailErr.innerText="Enter valid email"
+                valid=false
+            }
+            if(p.length<6){
+                passErr.innerText="Password must be at least 6 characters"
+                valid=false
+            }
+            return valid
+        }
+    </script>
+</body>
+</html>
